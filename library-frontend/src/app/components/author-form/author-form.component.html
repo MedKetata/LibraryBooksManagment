@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Add New Author</h2>
+
+<form [formGroup]="authorForm" (ngSubmit)="onSubmit()" mat-dialog-content>
+
+  <mat-form-field appearance="fill" class="full-width">
+    <mat-label>Author Name</mat-label>
+    <input matInput formControlName="name" required />
+
+    <mat-error *ngIf="authorForm.get('name')?.hasError('required')">
+      Name is required
+    </mat-error>
+
+    <mat-error *ngIf="authorForm.get('name')?.hasError('backend')">
+      {{ authorForm.get('name')?.getError('backend') }}
+    </mat-error>
+  </mat-form-field>
+
+  <div *ngIf="backendError" class="alert alert-danger">
+    {{ backendError }}
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="authorForm.invalid">
+      Create
+    </button>
+  </div>
+</form>
